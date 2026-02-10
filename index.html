@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Animation SWF avec Ruffle</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+        #flash-container {
+            width: 800px;
+            height: 600px;
+            border: 1px solid #333;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div id="flash-container"></div>
+
+<!-- Ruffle depuis CDN -->
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+    document.getElementById("flash-container").appendChild(player);
+    player.load("mon_animation.swf"); // Remplace par le nom exact de ton SWF
+</script>
+
+</body>
+</html>
